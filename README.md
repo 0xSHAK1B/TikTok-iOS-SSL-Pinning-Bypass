@@ -1,57 +1,57 @@
 <div align="center">
 
-# 🔓 TikTok iOS SSL Pinning Bypass
+# 🔓 TikTok iOS — SSL Pinning Bypass & Private-API Interception
 
-### Intercept, capture & analyze TikTok's HTTPS traffic on iPhone & iPad — no jailbreak · 2026
+### Decrypt, capture & reverse-engineer TikTok's private HTTPS API on iPhone & iPad — **no jailbreak** · 2026
 
 <br>
 
-[![Download IPA](https://img.shields.io/badge/⬇_DOWNLOAD_IPA_v47.9.0-ff0050?style=for-the-badge&logo=tiktok&logoColor=white)](../../releases/latest)
+[![Download IPA](https://img.shields.io/badge/⬇_DOWNLOAD_IPA_v48.3.0-ff0050?style=for-the-badge&logo=tiktok&logoColor=white)](../../releases/latest)
 [![Telegram](https://img.shields.io/badge/Chat_on_Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/MUH4MM4DSH4KIB)
 
-![iOS](https://img.shields.io/badge/iOS_14.0+-000000?style=flat-square&logo=apple&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS_14--26-000000?style=flat-square&logo=apple&logoColor=white)
 ![ARM64](https://img.shields.io/badge/arm64-blue?style=flat-square)
-![Version](https://img.shields.io/badge/TikTok-v47.9.0-ff0050?style=flat-square&logo=tiktok&logoColor=white)
-![Updated](https://img.shields.io/badge/Updated-Regularly-brightgreen?style=flat-square)
+![Version](https://img.shields.io/badge/TikTok-v48.3.0-ff0050?style=flat-square&logo=tiktok&logoColor=white)
+![No Jailbreak](https://img.shields.io/badge/Jailbreak-Not_Required-brightgreen?style=flat-square)
+![No Frida](https://img.shields.io/badge/No_Frida_·_No_Hooks-success?style=flat-square)
 
-🔓 Pinning defeated&nbsp;&nbsp;·&nbsp;&nbsp;🔐 Login & OTP&nbsp;&nbsp;·&nbsp;&nbsp;🧬 x-argus / x-gorgon&nbsp;&nbsp;·&nbsp;&nbsp;🎬 Video CDN&nbsp;&nbsp;·&nbsp;&nbsp;🛒 TikTok Shop
+**🔓 Pinning defeated** · **🔐 Login & OTP** · **🧬 x-argus / x-gorgon** · **🎬 Video CDN** · **🛒 TikTok Shop**
 
-<img width="1049" height="575" alt="TikTok" src="https://github.com/user-attachments/assets/f6090de6-ae6a-4215-9ea3-8cff35cc2b4b" />
+<img width="1243" height="853" alt="image" src="https://github.com/user-attachments/assets/857e621d-cf0c-48a1-a3cd-7410d38521e1" />
 
-
-
-_Live capture — TikTok iOS `passport/email/send_code/` intercepted in cleartext. v47.9.0 on iPhone / iOS 26.6._
+_Live capture — TikTok iOS `passport/email/send_code/` intercepted in cleartext. v48.3.0 on iPhone / iOS 26.6._
 
 </div>
 
 > [!TIP]
-> **Download the patched IPA** from the **[Releases](../../releases/latest)** section — or message me on **[Telegram](https://t.me/MUH4MM4DSH4KIB)** for the newest build or another version.
+> **Grab the patched IPA** from **[Releases](../../releases/latest)** — or message me on **[Telegram](https://t.me/MUH4MM4DSH4KIB)** for the newest build, a different version, or a build for another app.
 
 ---
 
 ## ✨ Why This Build
 
-| | |
+|  |  |
 |:--|:--|
-| 🔓 **Full pinning bypass** | Cronet/TTNet **and** libvcn video-CDN pinning both defeated |
-| 🔐 **Login flow works** | Passport / OTP / registration captured in cleartext |
+| 🔓 **Full pinning bypass** | Cronet/TTNet **and** video-CDN pinning both defeated |
+| 🔐 **Login flow works** | Passport / OTP / registration captured in cleartext *(with the right signing — see below)* |
 | 🧬 **Signing headers in the clear** | `x-argus`, `x-gorgon`, `x-ladon`, `x-khronos` visible unencrypted |
-| 🎬 **Everything else too** | Feed, upload, search, live, analytics, TikTok Shop |
-| 📱 **Non-jailbroken** | Runs on a stock iPhone/iPad, iOS 14.0+ |
+| 🧩 **Clean static patch** | Verifier bytes patched in the app's own libraries — **no jailbreak, no Frida, no runtime hooks** to detect |
+| 📱 **Stock device** | Runs on a normal iPhone/iPad, iOS 14 – 26 |
 
 ---
+
 
 ## 📦 Build
 
 | App | Bundle ID | Version | Arch |
 |:----|:----------|:-------:|:----:|
-| **TikTok for iOS** | `com.zhiliaoapp.musically` | `47.9.0` | `arm64` |
+| **TikTok for iOS** | `com.zhiliaoapp.musically` | `48.3.0` | `arm64` |
 
 ---
 
 ## 🎯 What You Can Capture
 
-Full visibility into ByteDance's entire API surface:
+Full visibility into ByteDance's private API surface:
 
 | Surface | Exposed in cleartext |
 |:--------|:---------------------|
@@ -71,7 +71,7 @@ Full visibility into ByteDance's entire API surface:
 
 ## ⚙️ Requirements & Signing
 
-**iOS 14.0+**, plus a MITM proxy — [Burp Suite](https://portswigger.net/burp), [mitmproxy](https://mitmproxy.org/), [Reqable](https://reqable.com), or [Proxypin](https://proxypin.com).
+**iOS 14 – 26**, plus a MITM proxy — [Burp Suite](https://portswigger.net/burp), [mitmproxy](https://mitmproxy.org/), [Reqable](https://reqable.com), or [ProxyPin](https://github.com/wanghongenpin/proxypin).
 
 > [!IMPORTANT]
 > **How you install decides whether login capture works.** TikTok's device registration needs a keychain-access-group entitlement (`…com.chainlogin`). If your signing method strips it, `device_register` fails and you hit **"maximum login attempts."**
@@ -80,7 +80,7 @@ Full visibility into ByteDance's entire API surface:
 |:--|:---:|:--|
 | [**TrollStore**](https://github.com/opa334/TrollStore) | ✅ Works | 🏆 Best. iOS 14.0 – 16.6.1 / 17.0. Installs the IPA unmodified — entitlements intact, permanent, no re-sign. |
 | **KravaSign** / paid **Apple Developer** cert | ✅ Works | For devices TrollStore can't cover (iOS 17.1+, 18, 26). Signs with a profile that keeps the entitlements. |
-| [**Sideloadly**](https://sideloadly.io/) / [**AltStore**](https://altstore.io/) + **free Apple ID** | ❌ Max attempts | Free-account signing **strips** the entitlement → login fails. Browsing/feed still capture fine, but you can't log in. Only use with a paid/KravaSign cert. |
+| [**Sideloadly**](https://sideloadly.io/) / [**AltStore**](https://altstore.io/) + **free Apple ID** | ❌ Max attempts | Free-account signing **strips** the entitlement → login fails. Browsing/feed still capture fine, but you can't log in. Use only with a paid/KravaSign cert. |
 
 > [!TIP]
 > **TL;DR** — TrollStore device → TrollStore. Newer iOS → KravaSign or a paid cert. **Never a free Apple ID** if you need login capture.
@@ -102,9 +102,25 @@ Full visibility into ByteDance's entire API surface:
 
 <div align="center">
 
-## 💼 Need a Custom Bypass?
+## 💼 Beyond TikTok — Custom Reverse-Engineering
 
-**Custom SSL pinning bypass · automated patching scripts · full reverse-engineering projects** — for any iOS or Android app.
+**I build SSL-bypassed, proxy-ready builds and private-API maps for almost any app — iOS *and* Android.**
+
+</div>
+
+What I do for custom engagements (your own apps, or authorized client testing):
+
+| Service | Details |
+|:--|:--|
+| 🔓 **SSL / TLS pinning bypass** | Any iOS or Android app. |
+| 🧭 **Private & undocumented API mapping** | Turn a hardened app's encrypted traffic into a documented API — endpoints, auth flows, request/response schemas, token lifecycles. |
+| 🧬 **Anti-bot / request-signing analysis** | Reverse and document signing headers (`x-argus`/`x-gorgon`/`x-ladon`-class, HMAC/device tokens) so requests can be understood and replayed in a lab. |
+| 🛡️ **App-protection assessment** | Map and (where authorized) get past jailbreak/root/debugger detection, basic anti-tamper, and non-JB/non-root repackaging — for pentest-style visibility. |
+| ⚙️ **Automated patchers** | Fingerprint-based, version-independent patch scripts so a build survives app updates without a full redo. |
+| 📱 **Non-jailbreak / non-root builds** | Proxy-ready IPA/APK that installs on a stock device — no jailbreak, no Magisk, no runtime hooks. |
+
+
+<div align="center">
 
 [![Request Custom Work](https://img.shields.io/badge/Message_me_on_Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/MUH4MM4DSH4KIB)
 
@@ -113,7 +129,7 @@ Full visibility into ByteDance's entire API surface:
 ---
 
 > [!NOTE]
-> **Disclaimer** — For educational and security-research purposes only. Not affiliated with, endorsed by, or connected to TikTok or ByteDance. All trademarks belong to their respective owners. Only analyze traffic on accounts and devices you own or are authorized to test. Provided "as is", without warranty of any kind.
+> **Disclaimer** — For educational and security-research purposes only. Not affiliated with, endorsed by, or connected to TikTok or ByteDance. All trademarks belong to their respective owners. Only analyze traffic on accounts and devices **you own or are authorized to test**. Provided "as is", without warranty of any kind.
 
 ---
 
@@ -155,4 +171,3 @@ If this saved you time or helped your research, please **⭐ star the repo** —
 ⭐ **Star the repo if it helped your research!**
 
 </div>
-
