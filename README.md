@@ -17,7 +17,7 @@
 
 **🔓 Pinning defeated** · **🔐 Login & OTP** · **🧬 x-argus / x-gorgon** · **🎬 Video CDN** · **🛒 TikTok Shop**
 
-<img width="1243" height="853" alt="image" src="https://github.com/user-attachments/assets/857e621d-cf0c-48a1-a3cd-7410d38521e1" />
+<img width="1243" height="853" alt="TikTok iOS SSL pinning bypass — HTTPS traffic intercepted in cleartext" src="https://github.com/user-attachments/assets/857e621d-cf0c-48a1-a3cd-7410d38521e1" />
 
 _Live capture — TikTok iOS `passport/email/send_code/` intercepted in cleartext. v48.3.0 on iPhone / iOS 26.6._
 
